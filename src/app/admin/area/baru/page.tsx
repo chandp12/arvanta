@@ -1,9 +1,11 @@
+import { requireAdmin } from "@/lib/cms/require-admin";
 import Link from "next/link";
 import { createServiceLocation } from "../actions";
 
 export const metadata = { title: "Buat Landing Page Area | ARVANTA", robots: { index: false, follow: false } };
 
 export default async function NewAreaPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  await requireAdmin();
   const { error } = await searchParams;
   return <main className="admin-dashboard"><header className="admin-topbar"><Link href="/admin" className="admin-brand">ARVANTA <span>CMS</span></Link><Link href="/admin/area" className="admin-logout">Kembali ke area</Link></header>
     <div className="admin-content"><p className="admin-kicker">EDITOR LANDING PAGE</p><h1>Buat Halaman Layanan Kota</h1><p className="admin-muted">Halaman baru akan disimpan sebagai draf dan belum muncul di Google.</p>
