@@ -1,15 +1,13 @@
+import { requireAdmin } from "@/lib/cms/require-admin";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { signOutAdmin } from "./actions";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "Dashboard CMS | ARVANTA", robots: { index: false, follow: false } };
 
 export default async function AdminDashboard() {
-  const supabase = await createSupabaseServerClient();
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user || auth.user.app_metadata?.role !== "admin") redirect("/admin/login");
+  const supabase = await requireAdmin();
   const [{ count: articleCount }, { count: locationCount }, { count: draftArticles }] = await Promise.all([
     supabase.from("articles").select("*", { count: "exact", head: true }),
     supabase.from("service_locations").select("*", { count: "exact", head: true }),
