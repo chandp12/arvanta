@@ -1,10 +1,10 @@
+import { requireAdmin } from "@/lib/cms/require-admin";
 import Link from "next/link";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "Landing Page Area | ARVANTA", robots: { index: false, follow: false } };
 
 export default async function AdminAreaPage({ searchParams }: { searchParams: Promise<{ created?: string }> }) {
-  const supabase = await createSupabaseServerClient();
+  const supabase = await requireAdmin();
   const { data: pages, error } = await supabase.from("service_locations")
     .select("id,service_name,city,province,slug,status,is_verified_service_area,updated_at")
     .order("updated_at", { ascending: false });
