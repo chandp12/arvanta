@@ -36,3 +36,10 @@
 .admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .admin-form-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px}
 @media(max-width:650px){.admin-card{padding:26px}.admin-stats{grid-template-columns:1fr}.admin-panel{align-items:flex-start;flex-direction:column}.admin-content{margin:36px auto}.admin-heading-row{align-items:flex-start;flex-direction:column}.admin-form-grid{grid-template-columns:1fr}.admin-editor-form{padding:17px}}
+
+.admin-ai-box{margin-top:26px;padding:22px;background:#fff;border:1px solid #e8e8e5;border-radius:14px;display:grid;gap:12px}
+.admin-ai-box strong{font-size:15px}.admin-ai-box p{font-size:13px;color:#777;line-height:1.6;margin:6px 0 0}
+.admin-ai-box label{display:grid;gap:7px;font-size:13px;font-weight:700}
+.admin-ai-box input{border:1px solid #ddd;border-radius:9px;padding:12px;font:inherit}
+.admin-ai-box button{justify-self:start}.admin-ai-box button:disabled{opacity:.55;cursor:not-allowed}
+.admin-ai-message{margin:0!important;padding:10px 12px;background:#f5f3ee;border-radius:8px;color:#5b4b31!important}
