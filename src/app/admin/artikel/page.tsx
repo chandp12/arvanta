@@ -1,10 +1,10 @@
+import { requireAdmin } from "@/lib/cms/require-admin";
 import Link from "next/link";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "Kelola Artikel | ARVANTA", robots: { index: false, follow: false } };
 
 export default async function AdminArticlesPage({ searchParams }: { searchParams: Promise<{ created?: string }> }) {
-  const supabase = await createSupabaseServerClient();
+  const supabase = await requireAdmin();
   const { data: articles, error } = await supabase.from("articles")
     .select("id,title,slug,status,updated_at,published_at").order("updated_at", { ascending: false });
   const { created } = await searchParams;
