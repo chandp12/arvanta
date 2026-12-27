@@ -32,8 +32,8 @@ export default async function AdminDashboard() {
           <article><span>Draf artikel</span><strong>{draftArticles ?? 0}</strong></article>
         </div>
         <div className="admin-panels">
-          <section className="admin-panel"><div><h2>Artikel</h2><p>Tulis, revisi, simpan sebagai draf, dan kelola artikel.</p></div><span className="admin-soon">Tahap berikutnya</span></section>
-          <section className="admin-panel"><div><h2>Landing page area</h2><p>Kelola halaman layanan berdasarkan kota dan wilayah yang benar-benar terlayani.</p></div><span className="admin-soon">Tahap berikutnya</span></section>
+          <section className="admin-panel"><div><h2>Artikel</h2><p>Tulis, revisi, simpan sebagai draf, dan kelola artikel.</p></div><Link className="admin-logout" href="/admin/artikel">Kelola artikel →</Link></section>
+          <section className="admin-panel"><div><h2>Landing page area</h2><p>Kelola halaman layanan berdasarkan kota dan wilayah yang benar-benar terlayani.</p></div><Link className="admin-logout" href="/admin/area">Kelola area →</Link></section>
           <section className="admin-panel"><div><h2>Media</h2><p>Kelola gambar pendukung artikel dan halaman layanan.</p></div><span className="admin-soon">Tahap berikutnya</span></section>
         </div>
         <p className="admin-footnote">Konten belum otomatis diterbitkan. Setiap halaman perlu ditinjau dan diverifikasi sebelum dipublikasikan.</p>
