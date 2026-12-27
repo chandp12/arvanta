@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/cms/require-admin";
 import Link from "next/link";
 import { createArticle } from "../actions";
+import { ArticleAiAssistant } from "../ArticleAiAssistant";
 
 export const metadata = { title: "Tulis Artikel | ARVANTA", robots: { index: false, follow: false } };
 
@@ -10,7 +11,8 @@ export default async function NewArticlePage({ searchParams }: { searchParams: P
   return <main className="admin-dashboard"><header className="admin-topbar"><Link href="/admin" className="admin-brand">ARVANTA <span>CMS</span></Link><Link href="/admin/artikel" className="admin-logout">Kembali ke artikel</Link></header>
     <div className="admin-content"><p className="admin-kicker">EDITOR ARTIKEL</p><h1>Tulis Artikel Baru</h1><p className="admin-muted">Isi konten dan metadata SEO. Artikel akan disimpan sebagai draf.</p>
       {error ? <p className="admin-error">{error}</p> : null}
-      <form action={createArticle} className="admin-editor-form">
+      <ArticleAiAssistant />
+      <form id="article-form" action={createArticle} className="admin-editor-form">
         <label>Judul artikel<input name="title" required maxLength={180} placeholder="Contoh: Cara Memilih Forklift untuk Gudang" /></label>
         <label>Slug URL<input name="slug" placeholder="Kosongkan untuk dibuat otomatis dari judul" /></label>
         <label>Ringkasan artikel<textarea name="excerpt" required rows={3} maxLength={300} placeholder="Ringkasan singkat yang menjelaskan isi artikel." /></label>
