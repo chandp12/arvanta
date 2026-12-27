@@ -1,9 +1,11 @@
+import { requireAdmin } from "@/lib/cms/require-admin";
 import Link from "next/link";
 import { createArticle } from "../actions";
 
 export const metadata = { title: "Tulis Artikel | ARVANTA", robots: { index: false, follow: false } };
 
 export default async function NewArticlePage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  await requireAdmin();
   const { error } = await searchParams;
   return <main className="admin-dashboard"><header className="admin-topbar"><Link href="/admin" className="admin-brand">ARVANTA <span>CMS</span></Link><Link href="/admin/artikel" className="admin-logout">Kembali ke artikel</Link></header>
     <div className="admin-content"><p className="admin-kicker">EDITOR ARTIKEL</p><h1>Tulis Artikel Baru</h1><p className="admin-muted">Isi konten dan metadata SEO. Artikel akan disimpan sebagai draf.</p>
