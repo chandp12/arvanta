@@ -1,8 +1,6 @@
 import { requireAdmin } from "@/lib/cms/require-admin";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { signOutAdmin } from "./actions";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "Dashboard CMS | ARVANTA", robots: { index: false, follow: false } };
 
